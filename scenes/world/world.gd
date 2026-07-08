@@ -16,6 +16,9 @@ func _ready() -> void:
 	player.stats = aircraft_stats
 	add_child(player)
 
+	var pause_menu := preload("res://scenes/ui/pause_menu.tscn").instantiate()
+	add_child(pause_menu)
+
 	MissionManager.begin_mission(mission, self)
 
 	var briefing := preload("res://scenes/ui/mission_briefing.tscn").instantiate()

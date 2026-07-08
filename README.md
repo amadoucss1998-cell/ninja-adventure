@@ -17,9 +17,12 @@ model that drives both the player and enemy aircraft.
 environment doesn't have the Godot editor installed, only a text/shell
 sandbox. Everything below was written to be internally consistent and
 Godot-4-idiomatic (correct `.tscn`/`.tres` syntax, matching node paths,
-resource types that exist in 4.x), but treat the first launch as a shakeout
-rather than a guarantee — if anything doesn't open cleanly, tell me what
-Godot's error output says and I'll fix it fast.
+resource types that exist in 4.x) and has been through a static
+cross-reference pass (every `preload`/`load`/`ext_resource` path, every
+`class_name`, every autoload signal/method call site, every `$NodePath`
+checked against the actual scene trees). Treat the first launch as a
+shakeout rather than a guarantee — if anything doesn't open cleanly, tell
+me what Godot's error output says and I'll fix it fast.
 
 ## Flow
 
@@ -38,6 +41,11 @@ works the same on non-QWERTY layouts:
 | Climb / Dive | `Space` / `Ctrl` | Left stick Y |
 | Fire | `X`, left mouse button | Face button A |
 | Pause | `Escape` | — |
+
+Pause is handled by `PauseMenu`, which runs at `PROCESS_MODE_ALWAYS` so it
+keeps working while `get_tree().paused` is true — it's the only thing in
+the scene that still processes input in that state, which is also why it's
+the only place that toggles pause/resume rather than the aircraft script.
 
 ## Content included
 
@@ -86,6 +94,11 @@ works the same on non-QWERTY layouts:
    comment showing exactly where to assign an `AudioStream`. Drop files in
    `audio/sfx/` or `audio/music/` and wire the one line each hook point
    names.
+5. **`aircraft_base.tscn` is a standalone reference/test scene**, not wired
+   into the game flow. `PlayerAircraft`/`AIAircraft` are independent scenes
+   (not Godot scene-inheritance children of it) so each can attach its own
+   script; open `aircraft_base.tscn` directly in the editor if you want to
+   preview the shared node layout or a bare aircraft in isolation.
 
 Everything else — the autoload set, the data-driven mission system, the
 shared `FlightController` for player/AI, the `StateMachine` + steering-based

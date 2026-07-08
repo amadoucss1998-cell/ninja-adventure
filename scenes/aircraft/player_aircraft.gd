@@ -2,7 +2,9 @@ extends AircraftBase
 class_name PlayerAircraft
 ## Reads keyboard (physical key codes, so layout doesn't matter) and gamepad
 ## input and feeds it into the shared FlightController. See README for the
-## full control list.
+## full control list. Pause (Escape) is handled globally by PauseMenu, which
+## keeps processing while the tree is paused — this script doesn't, so it
+## can't be the thing that un-pauses.
 
 func _ready() -> void:
 	add_to_group("player_aircraft")
@@ -36,11 +38,5 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_physical_key_pressed(KEY_X) or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_joy_button_pressed(0, JOY_BUTTON_A):
 		try_fire()
-
-	if Input.is_action_just_pressed("ui_cancel"):
-		if GameManager.state == GameManager.State.PAUSED:
-			GameManager.resume_game()
-		else:
-			GameManager.pause_game()
 
 	super._physics_process(delta)
