@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/environment/cloud_layer.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/environment/terrain_scroller.tscn" id="2"]
+
+[node name="ParallaxSky" type="ParallaxBackground"]
+
+[node name="CloudLayerFar" parent="." instance=ExtResource("1")]
+motion_scale = Vector2(0.2, 0.2)
+cloud_count = 10
+min_radius = 70.0
+max_radius = 140.0
+cloud_alpha = 0.35
+seed = 11
+
+[node name="CloudLayerMid" parent="." instance=ExtResource("1")]
+motion_scale = Vector2(0.5, 0.5)
+cloud_count = 12
+min_radius = 40.0
+max_radius = 90.0
+cloud_alpha = 0.55
+seed = 22
+
+[node name="TerrainLayer" parent="." instance=ExtResource("2")]
