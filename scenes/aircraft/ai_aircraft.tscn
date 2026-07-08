@@ -1,0 +1,68 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scenes/aircraft/ai_aircraft.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/aircraft/flight_controller.gd" id="2"]
+[ext_resource type="Script" path="res://scenes/aircraft/aircraft_animator.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/effects/contrail.tscn" id="4"]
+[ext_resource type="Script" path="res://scripts/state_machine.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ai/patrol_state.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/ai/pursue_state.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/ai/evade_state.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/ai/formation_state.gd" id="9"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 22.0
+
+[node name="AIAircraft" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1")
+
+[node name="Silhouette" type="Node2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Silhouette"]
+polygon = PackedVector2Array(0, -28, 6, -4, 24, 6, 4, 8, 6, 24, 0, 18, -6, 24, -4, 8, -24, 6, -6, -4)
+color = Color(1, 1, 1, 1)
+
+[node name="Canopy" type="Polygon2D" parent="Silhouette"]
+polygon = PackedVector2Array(-4, -14, 4, -14, 5, -4, 0, 2, -5, -4)
+color = Color(0.15, 0.15, 0.15, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="ContrailEmitter" parent="." instance=ExtResource("4")]
+position = Vector2(-30, 0)
+
+[node name="EngineAudio" type="AudioStreamPlayer2D" parent="."]
+bus = "Engine"
+
+[node name="WeaponMounts" type="Node2D" parent="."]
+
+[node name="MountLeft" type="Marker2D" parent="WeaponMounts"]
+position = Vector2(10, -14)
+
+[node name="MountRight" type="Marker2D" parent="WeaponMounts"]
+position = Vector2(10, 14)
+
+[node name="FlightController" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Animator" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("5")
+initial_state = "Patrol"
+
+[node name="Patrol" type="Node" parent="StateMachine"]
+script = ExtResource("6")
+
+[node name="Pursue" type="Node" parent="StateMachine"]
+script = ExtResource("7")
+
+[node name="Evade" type="Node" parent="StateMachine"]
+script = ExtResource("8")
+
+[node name="Formation" type="Node" parent="StateMachine"]
+script = ExtResource("9")
