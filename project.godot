@@ -1,0 +1,27 @@
+config_version=5
+
+[application]
+
+config/name="Windrunner"
+config/description="Open-sky arcade flight sim — free flight, mission-driven, arcade physics."
+run/main_scene="res://scenes/boot/boot.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+
+[audio]
+
+buses/default_bus_layout="res://audio/default_bus_layout.tres"
+
+[autoload]
+
+EventBus="*res://autoload/event_bus.gd"
+GameManager="*res://autoload/game_manager.gd"
+AudioManager="*res://autoload/audio_manager.gd"
+SaveManager="*res://autoload/save_manager.gd"
+MissionManager="*res://autoload/mission_manager.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"

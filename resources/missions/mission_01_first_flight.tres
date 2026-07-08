@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="MissionResource" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://resources/mission_resource.gd" id="1"]
+[ext_resource type="Script" path="res://resources/objective_resource.gd" id="2"]
+
+[sub_resource type="Resource" id="1"]
+script = ExtResource("2")
+type = 0
+target_positions = PackedVector2Array(1200, 0)
+required_count = 1
+description = "Fly to the marked waypoint."
+
+[resource]
+script = ExtResource("1")
+mission_id = "mission_01_first_flight"
+title = "First Flight"
+briefing_text = "Get a feel for the stick. Fly to the marked waypoint — no pressure, no enemies, just you and the sky."
+objectives = Array[ObjectiveResource]([SubResource("1")])
+enemy_spawns = Array[EnemySpawnResource]([])
+environment_preset = "clear_day"
+time_limit = 0.0

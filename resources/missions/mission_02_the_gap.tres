@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="MissionResource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/mission_resource.gd" id="1"]
+[ext_resource type="Script" path="res://resources/objective_resource.gd" id="2"]
+[ext_resource type="Script" path="res://resources/enemy_spawn_resource.gd" id="3"]
+[ext_resource type="Resource" path="res://resources/enemy_types/patrol_fighter.tres" id="4"]
+
+[sub_resource type="Resource" id="1"]
+script = ExtResource("2")
+type = 1
+target_positions = PackedVector2Array(600, -300, 1400, 0, 600, 300, -200, 0)
+required_count = 4
+description = "Fly through all four rings, in order."
+
+[sub_resource type="Resource" id="2"]
+script = ExtResource("2")
+type = 4
+target_positions = PackedVector2Array()
+required_count = 2
+description = "Shoot down the patrol fighters guarding the gap."
+
+[sub_resource type="Resource" id="3"]
+script = ExtResource("3")
+enemy_type = ExtResource("4")
+position = Vector2(900, -250)
+initial_state = "Patrol"
+
+[sub_resource type="Resource" id="4"]
+script = ExtResource("3")
+enemy_type = ExtResource("4")
+position = Vector2(900, 250)
+initial_state = "Patrol"
+
+[resource]
+script = ExtResource("1")
+mission_id = "mission_02_the_gap"
+title = "The Gap"
+briefing_text = "Thread the canyon rings and clear the two patrol fighters holding the gap. Watch your stall speed on the tight turns."
+objectives = Array[ObjectiveResource]([SubResource("1"), SubResource("2")])
+enemy_spawns = Array[EnemySpawnResource]([SubResource("3"), SubResource("4")])
+environment_preset = "clear_day"
+time_limit = 0.0

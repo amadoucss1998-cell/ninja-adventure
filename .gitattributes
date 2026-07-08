@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+*.tscn linguist-language=GDScript
+*.tres linguist-language=GDScript
+*.gd linguist-language=GDScript diff=gdscript
+*.png binary
+*.import binary
