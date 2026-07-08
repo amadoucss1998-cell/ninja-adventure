@@ -1,5 +1,8 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
-export_presets.cfg
 *.translation
+
+# export_presets.cfg is intentionally committed (see .github/workflows/
+# deploy-web.yml) so headless CI export is deterministic. It contains no
+# secrets — signing keys/keystores are not used by the Web preset.

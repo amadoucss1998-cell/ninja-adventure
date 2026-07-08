@@ -24,6 +24,37 @@ checked against the actual scene trees). Treat the first launch as a
 shakeout rather than a guarantee — if anything doesn't open cleanly, tell
 me what Godot's error output says and I'll fix it fast.
 
+## Playing it in the browser (Vercel)
+
+This repo auto-exports a Web (HTML5/WASM) build on every push via
+`.github/workflows/deploy-web.yml`, committed to `build/web/`. To get a live
+URL:
+
+1. Push/land a commit on `claude/ninja-adventures-game-3oyz5m` (already
+   done — check the **Actions** tab on GitHub for "Export Web Build" and
+   confirm it finished green; it commits `build/web/index.html` etc. back
+   to the branch when it succeeds).
+2. In the [Vercel dashboard](https://vercel.com/new), **Add New →
+   Project**, import `amadoucss1998-cell/ninja-adventure`.
+3. Set **Root Directory** to `build/web`, **Framework Preset** to `Other`
+   (it's a static site — no build command needed).
+4. Set the **Production Branch** (Project Settings → Git) to
+   `claude/ninja-adventures-game-3oyz5m` if that's not your repo's default.
+5. Deploy. Every future push to this branch re-exports the build and
+   Vercel redeploys automatically — no tokens or secrets change hands.
+
+I don't have Vercel access myself (no account, no API/CLI), which is why
+this is a one-time manual step on your side rather than something I can do
+end-to-end. I also don't have the Godot editor, so **I have not verified the
+Actions workflow actually succeeds** — check the Actions tab after this
+lands, and if the export step fails, paste me the log and I'll fix it.
+
+If the game loads but shows a blank canvas or a WASM error in the browser
+console, the most likely culprits are: the export step didn't actually run
+(check Actions), or the browser blocked `.wasm` due to a wrong MIME type
+(`build/web/vercel.json` sets one explicitly, but I couldn't verify Vercel
+honors it without a live deploy to test against).
+
 ## Flow
 
 `Boot → MainMenu → Hangar (pick aircraft + mission) → World → briefing →
@@ -99,6 +130,17 @@ the only place that toggles pause/resume rather than the aircraft script.
    (not Godot scene-inheritance children of it) so each can attach its own
    script; open `aircraft_base.tscn` directly in the editor if you want to
    preview the shared node layout or a bare aircraft in isolation.
+6. **The renderer is forced to `gl_compatibility`** (project.godot
+   `[rendering]`) rather than Godot 4's default Forward+. Forward+ isn't
+   supported on the Web export target at all, so this was required once a
+   browser build entered scope — it's also the lighter-weight renderer,
+   which suits this project's flat vector art fine.
+7. **The Web export workflow (`.github/workflows/deploy-web.yml`) is
+   unverified.** I don't have the Godot editor or network access to
+   godotengine.org/GitHub release binaries in the environment I authored
+   this from, so I could not run the export myself even once. The workflow
+   is written from the current, documented CLI/Action contracts (verified
+   via web search, not execution) — check the Actions tab after this lands.
 
 Everything else — the autoload set, the data-driven mission system, the
 shared `FlightController` for player/AI, the `StateMachine` + steering-based
