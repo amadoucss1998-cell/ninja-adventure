@@ -5,9 +5,16 @@ name: Export Web Build
 # once in the Vercel dashboard, Root Directory = build/web) then redeploys
 # automatically on that commit — no Vercel token/secret needed in this repo.
 #
+# Deliberately uses NO third-party Actions (only the first-party
+# actions/checkout) — Godot + its export templates are fetched directly via
+# curl from the official GitHub release. This is a defensive choice: a prior
+# version used chickensoft-games/setup-godot and the job never got a runner
+# assigned (failed in ~2s, zero logs), a signature consistent with a
+# third-party-action restriction on this repo.
+#
 # I don't have the Godot editor available in the environment I authored this
-# from, so this workflow is unverified — check the Actions tab after the
-# first push and paste me the log if a step fails.
+# from, so this workflow is still unverified end-to-end — check the Actions
+# tab after this push and paste me the log if a step fails.
 
 on:
   push:
@@ -22,6 +29,10 @@ concurrency:
   group: export-web-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  GODOT_TAG: 4.3-stable      # GitHub release tag (dash form)
+  GODOT_VERSION: 4.3.stable  # local export-templates directory name (dot form) — Godot expects this exact format, not the release tag's dash form
+
 jobs:
   export-web:
     runs-on: ubuntu-latest
@@ -29,12 +40,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Godot 4.3 (headless, no .NET)
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: 4.3.0
-          use-dotnet: false
-          include-templates: true
+      - name: Download Godot (headless editor build)
+        run: |
+          set -e
+          mkdir -p "$HOME/godot_bin"
+          curl -fL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_linux_headless.x86_64.zip"
+          unzip -q godot.zip -d "$HOME/godot_bin"
+          mv "$HOME/godot_bin/Godot_v${GODOT_TAG}_linux_headless.x86_64" "$HOME/godot_bin/godot"
+          chmod +x "$HOME/godot_bin/godot"
+          echo "$HOME/godot_bin" >> "$GITHUB_PATH"
+
+      - name: Download Godot export templates
+        run: |
+          set -e
+          mkdir -p "$HOME/.local/share/godot/export_templates"
+          curl -fL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_TAG}/Godot_v${GODOT_TAG}_export_templates.tpz"
+          unzip -q templates.tpz -d "$HOME/.local/share/godot/export_templates"
+          mv "$HOME/.local/share/godot/export_templates/templates" "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}"
 
       - name: Verify Godot
         run: godot --version
