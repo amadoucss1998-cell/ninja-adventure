@@ -3,7 +3,7 @@
 - **Play URL:** https://twilit-wagon-284.higgsfield.gg/
 - **Host:** Higgsfield games platform (deployed 2026-07-22)
 - **game_id:** `ba91bd6f-451d-40a6-9051-0487e29079d1`
-- **Source zip:** `build/ninja-strike.zip` (index.html + logic.js stub + game.js + style.css + vendored phaser.min.js 3.90.0)
+- **Source zip:** `build/ninja-strike-v2.zip` (current live build; v1 kept for history) (index.html + logic.js stub + game.js + style.css + vendored phaser.min.js 3.90.0)
 
 To update the live game: rebuild the zip with the same root layout, upload it
 via the Higgsfield media upload flow, and call `deploy_game` passing back the
